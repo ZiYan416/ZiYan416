@@ -1,24 +1,44 @@
 # Hi, I'm SuziJay 👋
 
-**AI Researcher / Full Stack Developer**
+**Software Engineer · AI-Native Product Builder**
 
-- 🎓 B.Eng. in Software Engineering from 🇨🇳 [HAU](https://www.hau.edu.cn/), with a paper published at AISTATS 2026.
-- 💻 I enjoy working on things that interest me, exploring ideas deeply, and tinkering with new technologies.
-- 🎧 Hobbies: Listening to music and gaming
-- 🥳 You can find more about me on [my blog](https://www.lunalbl.com/)!
+I'm an early-career software engineer with a background in medical software development and computer vision research. I enjoy building thoughtful digital products where software engineering, design, and AI meet.
 
-## 🛠️ Tech Stack
+- **Education:** B.Eng. in Software Engineering, [Huai'an University](https://www.hau.edu.cn/).
+- **Research:** First author of [Dyno-Net](https://proceedings.mlr.press/v300/song26b.html), published at AISTATS 2026.
+- **Currently exploring:** AI agent workflows, frontend interactions, and reliable AI-assisted software development.
 
-<div>
-  <img src="https://skillicons.dev/icons?i=py,java,js,ts,html,css,vue,react,nextjs,nodejs,tailwind,pytorch,cloudflare,vercel,supabase,androidstudio,github,vscode" alt="My Tech Stack" />
-</div>
+[Personal website](https://www.lunalbl.com/) · [Research paper](https://proceedings.mlr.press/v300/song26b.html)
 
-## 📊 GitHub Profile
+## Selected work
 
-<div>
-  <img src="https://github-readme-status.sanyue.site/api/top-langs/?username=ZiYan416&theme=dracula&locale=en&border_radius=12&layout=compact" height="160" alt="Top Languages" />
-  &nbsp;
-  <img src="https://github-readme-status.sanyue.site/api?username=ZiYan416&theme=dracula&locale=en&border_radius=12&show_icons=true&include_all_commits=true&rank_icon=github&custom_title=SuziJay%27s%20GitHub%20Stats" height="160" alt="GitHub Stats" />
-  <br/>
-  <img src="https://github-readme-streak-stats-rho-lime.vercel.app?user=ZiYan416&theme=dark&border_radius=12&locale=en&card_width=688" alt="GitHub Streak" />
-</div>
+### [Jay's Blog](https://github.com/ZiYan416/Blog) — Full-stack digital garden
+
+A personal publishing platform built with Next.js, TypeScript, and Supabase, with a custom CMS, rich-text and Markdown editing, responsive layouts, and light/dark themes.
+
+- Organized application code around feature modules and explicit server/client boundaries.
+- Documented a **93.3% reduction in raw client-referenced resources for article pages** (8.53 MB to 0.57 MB) through server-side rendering and dependency boundary improvements.
+- Includes linting, type checking, unit test and end-to-end test tooling.
+
+[Live website](https://www.lunalbl.com/) · [Source code](https://github.com/ZiYan416/Blog) · [Performance notes](https://github.com/ZiYan416/Blog/blob/master/docs/performance.md) · [Architecture](https://github.com/ZiYan416/Blog/blob/master/docs/architecture.md)
+
+### [Dyno-Net](https://github.com/ZiYan416/Dyno-Net) — Computer vision research
+
+A dynamic feature extraction framework for gastrointestinal polyp detection, integrating multi-scale feature fusion, adaptive convolution, and boundary refinement.
+
+- First-author paper at **AISTATS 2026**, PMLR 300:208–216.
+- The published experiments report mean IoU improving from 0.68 to 0.81.
+- Built on PyTorch and the Ultralytics YOLO framework.
+
+[Published paper](https://proceedings.mlr.press/v300/song26b.html) · [Source code](https://github.com/ZiYan416/Dyno-Net)
+
+## Technologies I work with
+
+- **Frontend:** React, Next.js, TypeScript, Tailwind CSS
+- **Backend & data:** Python, Supabase, PostgreSQL
+- **AI & research:** PyTorch, computer vision, LLM APIs
+- **Engineering:** Git, GitHub, automated testing, AI-assisted development
+
+## Beyond code
+
+I enjoy exploring new technologies, listening to music, and playing games. I care about clear interfaces, thoughtful details, and making software that is useful in practice.
