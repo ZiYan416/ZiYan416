@@ -1,6 +1,6 @@
 # Hi, I'm SuziJay 👋
 
-**AI Researcher / Full Stack Developer**
+**R&D Engineer · AI-Native Product Builder**
 
 - 🎓 B.Eng. in Software Engineering from 🇨🇳 [HAU](https://www.hau.edu.cn/), with a first-author paper published at [AISTATS 2026](https://proceedings.mlr.press/v300/song26b.html).
 - 💻 I enjoy working on things that interest me, exploring ideas deeply, and tinkering with new technologies.
