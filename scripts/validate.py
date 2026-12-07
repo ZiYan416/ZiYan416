@@ -82,6 +82,9 @@ for mode in ('dark','light'):
     if sign is not None:
         assert abs(float(sign.get('x'))+float(sign.get('width'))/2-339)<.001
         assert abs(float(sign.get('y'))+float(sign.get('height'))/2-131)<.001
-assert (root/'README.md').read_text().count('row-gap.svg')==6
+readme=(root/'README.md').read_text()
+assert 'row-gap.svg' not in readme
+assert '\n\n' not in readme
+assert readme.count('<div align="center">')==8
 assert '<br/>' not in (root/'README.md').read_text()
-print('Banner optical grid and six responsive row gaps validated')
+print('Banner optical grid and compact seven-row README validated')
