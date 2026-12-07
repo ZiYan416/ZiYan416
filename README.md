@@ -16,29 +16,13 @@
 
 <br/>
 
-<a href="https://github.com/ZiYan416/Blog"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/project-blog.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/project-blog.svg">
-  <img width="49%" src="./assets/light/project-blog.svg" alt="Jay's Blog">
-</picture></a>
-<a href="https://github.com/ZiYan416/Dyno-Net"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/project-dyno.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/project-dyno.svg">
-  <img width="49%" src="./assets/light/project-dyno.svg" alt="Dyno-Net">
-</picture></a>
+<a href="https://github.com/ZiYan416/Blog"><img width="49%" src="./assets/auto/project-blog.svg" alt="Jay&#x27;s Blog"></a>
+<a href="https://github.com/ZiYan416/Dyno-Net"><img width="49%" src="./assets/auto/project-dyno.svg" alt="Dyno-Net"></a>
 
 <br/>
 
-<a href="https://github.com/ZiYan416?tab=repositories"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stats-languages.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/stats-languages.svg">
-  <img width="49%" src="./assets/light/stats-languages.svg" alt="Most Used Languages">
-</picture></a>
-<a href="https://github.com/ZiYan416"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stats-github.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/stats-github.svg">
-  <img width="49%" src="./assets/light/stats-github.svg" alt="Suzi Jay's GitHub Stats">
-</picture></a>
+<a href="https://github.com/ZiYan416?tab=repositories"><img width="49%" src="./assets/auto/stats-languages.svg" alt="Most Used Languages"></a>
+<a href="https://github.com/ZiYan416"><img width="49%" src="./assets/auto/stats-github.svg" alt="Suzi Jay&#x27;s GitHub Stats"></a>
 
 <br/>
 
@@ -58,25 +42,9 @@
 
 <br/>
 
-<a href="mailto:Zi_Yan416@163.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-email.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-email.svg">
-  <img width="23.5%" src="./assets/light/badge-email.svg" alt="Email">
-</picture></a>
-<a href="https://www.linkedin.com/in/suzijay/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-linkedin.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-linkedin.svg">
-  <img width="23.5%" src="./assets/light/badge-linkedin.svg" alt="LinkedIn">
-</picture></a>
-<a href="https://blog.csdn.net/qq_37482613"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-csdn.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-csdn.svg">
-  <img width="23.5%" src="./assets/light/badge-csdn.svg" alt="CSDN">
-</picture></a>
-<a href="https://scholar.google.com/citations?user=MZOCQCcAAAAJ&amp;hl=en"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-scholar.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-scholar.svg">
-  <img width="23.5%" src="./assets/light/badge-scholar.svg" alt="Google Scholar">
-</picture></a>
+<a href="mailto:Zi_Yan416@163.com"><img width="23.5%" src="./assets/auto/badge-email.svg" alt="Email"></a>
+<a href="https://www.linkedin.com/in/suzijay/"><img width="23.5%" src="./assets/auto/badge-linkedin.svg" alt="LinkedIn"></a>
+<a href="https://blog.csdn.net/qq_37482613"><img width="23.5%" src="./assets/auto/badge-csdn.svg" alt="CSDN"></a>
+<a href="https://scholar.google.com/citations?user=MZOCQCcAAAAJ&amp;hl=en"><img width="23.5%" src="./assets/auto/badge-scholar.svg" alt="Google Scholar"></a>
 
 </div>
