@@ -1,32 +1,82 @@
-# Hi, I'm SuziJay 👋
+<div align="center">
 
-**R&D Engineer · AI-Native Product Builder**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/hero.svg">
+  <img width="100%" src="./assets/light/hero.svg" alt="Suzi Jay">
+</picture>
 
-- 🎓 B.Eng. in Software Engineering from 🇨🇳 [HAU](https://www.hau.edu.cn/), with a first-author paper published at [AISTATS 2026](https://proceedings.mlr.press/v300/song26b.html).
-- 💻 I enjoy working on things that interest me, exploring ideas deeply, and tinkering with new technologies.
-- 🌱 Currently exploring AI agents, creative frontend interactions, and AI-assisted development.
-- 🎧 Hobbies: Listening to music and gaming.
-- 🥳 You can find more about me on [my blog](https://www.lunalbl.com/)!
+<br/>
 
-## 🛠️ Tech Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/toolkit.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/toolkit.svg">
+  <img width="100%" src="./assets/light/toolkit.svg" alt="Tech stack">
+</picture>
 
-<div>
-  <img src="https://skillicons.dev/icons?i=py,java,js,ts,html,css,vue,react,nextjs,nodejs,tailwind,pytorch,cloudflare,vercel,supabase,androidstudio,github,vscode" alt="My Tech Stack" />
-</div>
+<br/>
 
-## 🚀 Selected Projects
+<a href="https://github.com/ZiYan416/Blog"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/project-blog.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/project-blog.svg">
+  <img width="49%" src="./assets/light/project-blog.svg" alt="Jay's Blog">
+</picture></a>
+<a href="https://github.com/ZiYan416/Dyno-Net"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/project-dyno.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/project-dyno.svg">
+  <img width="49%" src="./assets/light/project-dyno.svg" alt="Dyno-Net">
+</picture></a>
 
-| Project | Description | Links |
-| :--- | :--- | :--- |
-| **Jay's Blog** | A minimalist digital garden with a custom CMS, rich-text editing, and thoughtful interactions. | [Live](https://www.lunalbl.com/) · [Code](https://github.com/ZiYan416/Blog) |
-| **Dyno-Net** | A dynamic feature extraction model for gastrointestinal polyp detection, published at AISTATS 2026. | [Paper](https://proceedings.mlr.press/v300/song26b.html) · [Code](https://github.com/ZiYan416/Dyno-Net) |
+<br/>
 
-## 📊 GitHub Profile
+<a href="https://github.com/ZiYan416?tab=repositories"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stats-languages.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/stats-languages.svg">
+  <img width="49%" src="./assets/light/stats-languages.svg" alt="Most Used Languages">
+</picture></a>
+<a href="https://github.com/ZiYan416"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stats-github.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/stats-github.svg">
+  <img width="49%" src="./assets/light/stats-github.svg" alt="Suzi Jay's GitHub Stats">
+</picture></a>
 
-<div>
-  <img src="https://github-readme-status.sanyue.site/api/top-langs/?username=ZiYan416&theme=dracula&locale=en&border_radius=12&layout=compact" height="160" alt="Top Languages" />
-  &nbsp;
-  <img src="https://github-readme-status.sanyue.site/api?username=ZiYan416&theme=dracula&locale=en&border_radius=12&show_icons=true&include_all_commits=true&rank_icon=github&custom_title=SuziJay%27s%20GitHub%20Stats" height="160" alt="GitHub Stats" />
-  <br/>
-  <img src="https://github-readme-streak-stats-rho-lime.vercel.app?user=ZiYan416&theme=dark&border_radius=12&locale=en&card_width=688" alt="GitHub Streak" />
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/streak.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/streak.svg">
+  <img width="100%" src="./assets/light/streak.svg" alt="Contribution streak">
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/activity.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/activity.svg">
+  <img width="100%" src="./assets/light/activity.svg" alt="Contribution Orbit">
+</picture>
+
+<br/>
+
+<a href="mailto:Zi_Yan416@163.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-email.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-email.svg">
+  <img width="23.5%" src="./assets/light/badge-email.svg" alt="Email">
+</picture></a>
+<a href="https://www.linkedin.com/in/suzijay/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-linkedin.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-linkedin.svg">
+  <img width="23.5%" src="./assets/light/badge-linkedin.svg" alt="LinkedIn">
+</picture></a>
+<a href="https://blog.csdn.net/qq_37482613"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-csdn.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-csdn.svg">
+  <img width="23.5%" src="./assets/light/badge-csdn.svg" alt="CSDN">
+</picture></a>
+<a href="https://scholar.google.com/citations?user=MZOCQCcAAAAJ&amp;hl=en"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/badge-scholar.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/badge-scholar.svg">
+  <img width="23.5%" src="./assets/light/badge-scholar.svg" alt="Google Scholar">
+</picture></a>
+
 </div>

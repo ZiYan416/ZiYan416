@@ -1,0 +1,47 @@
+name: Update Lunar profile
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, feat/lunar-profile-v9]
+    paths:
+      - "scripts/**"
+      - "requirements.txt"
+      - "config/**"
+      - ".github/workflows/update-profile.yml"
+  schedule:
+    - cron: '25 1 * * *'
+concurrency:
+  group: lunar-profile-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rendering dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Fetch contribution data and render SVGs
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! python scripts/generate.py --sync; then
+            echo "::warning::GitHub data sync failed; rendering from the last verified snapshot."
+            python scripts/generate.py
+          fi
+          python scripts/validate.py
+          python scripts/build_preview.py
+      - name: Commit generated assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets data/snapshot.json README.md preview.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh Lunar profile assets'
+            git push
+          fi

@@ -1,0 +1,76 @@
+{
+  "name": "Suzi Jay",
+  "username": "ZiYan416",
+  "headline": "AI-Native Product Builder",
+  "description": [
+    "I build at the intersection of research, engineering",
+    "and creative technology."
+  ],
+  "education": "B.Eng. Software Engineering, HAU",
+  "research": "First-author paper at AISTATS 2026",
+  "blog": "https://www.lunalbl.com/",
+  "paper": "https://proceedings.mlr.press/v300/song26b.html",
+  "stack": [
+    "Python",
+    "HarmonyOS",
+    "Linux",
+    "Java",
+    "PyTorch",
+    "React",
+    "Next.js",
+    "Vue",
+    "Supabase",
+    "Cloudflare",
+    "Node.js",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "Jay's Blog",
+      "kind": "01 / PRODUCT",
+      "description": [
+        "A digital garden with a custom CMS,",
+        "rich-text editing and thoughtful interactions."
+      ],
+      "tags": "Next.js  /  Supabase  /  TypeScript",
+      "repo": "ZiYan416/Blog",
+      "link": "https://github.com/ZiYan416/Blog",
+      "live": "https://www.lunalbl.com/"
+    },
+    {
+      "name": "Dyno-Net",
+      "kind": "02 / RESEARCH",
+      "description": [
+        "Dynamic feature extraction for",
+        "gastrointestinal polyp detection."
+      ],
+      "tags": "PyTorch  /  Computer Vision  /  AISTATS",
+      "repo": "ZiYan416/Dyno-Net",
+      "link": "https://github.com/ZiYan416/Dyno-Net",
+      "live": "https://proceedings.mlr.press/v300/song26b.html"
+    }
+  ],
+  "socials": [
+    {
+      "name": "Email",
+      "slug": "email",
+      "url": "mailto:Zi_Yan416@163.com"
+    },
+    {
+      "name": "LinkedIn",
+      "slug": "linkedin",
+      "url": "https://www.linkedin.com/in/suzijay/"
+    },
+    {
+      "name": "CSDN",
+      "slug": "csdn",
+      "url": "https://blog.csdn.net/qq_37482613"
+    },
+    {
+      "name": "Google Scholar",
+      "slug": "scholar",
+      "url": "https://scholar.google.com/citations?user=MZOCQCcAAAAJ&hl=en"
+    }
+  ],
+  "greeting": "Hello👋, here is"
+}
