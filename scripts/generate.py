@@ -54,14 +54,14 @@ def signature(cx,cy):
     return raw
 
 def hero():
-    h=354; cx,cy,r=929,174,126; rng=random.Random(416)
+    h=386; cx,cy,r=929,193,126; rng=random.Random(416)
     mode='dark' if c is T['dark'] else 'light'
     b=panel(h)+f'''<defs>
     <radialGradient id="halo"><stop stop-color="{c['shine']}" stop-opacity=".15"/><stop offset="1" stop-color="{c['shine']}" stop-opacity="0"/></radialGradient>
-    <clipPath id="bounds"><rect x="1" y="1" width="1178" height="352" rx="20"/></clipPath>
+    <clipPath id="bounds"><rect x="1" y="1" width="1178" height="{h-2}" rx="20"/></clipPath>
     <clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>
     </defs><g clip-path="url(#bounds)"><circle cx="{cx}" cy="{cy}" r="258" fill="url(#halo)"/>
-    <image href="{nebula_texture(mode,900,270)}" width="1180" height="354" preserveAspectRatio="none"/>'''
+    <image href="{nebula_texture(mode,900,270)}" width="1180" height="{h}" preserveAspectRatio="none"/>'''
     for i in range(152):
         x,y=rng.uniform(13,1167),rng.uniform(12,h-12);rr=rng.choices([.45,.65,.9,1.4],[45,35,17,3])[0];op=rng.uniform(.13,.64)*(.30 if x<620 else 1)
         b+=circle(round(x,1),round(y,1),rr,'accent2',round(op,2))
@@ -91,13 +91,14 @@ def hero():
     # Opaque fallback disc prevents rear satellite leakage even if the texture fails.
     b+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c["bg"]}"/><image href="{moon_texture(mode)}" x="{cx-r}" y="{cy-r}" width="{r*2}" height="{r*2}" clip-path="url(#disc)"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c["accent2"]}" stroke-opacity=".16"/>'
     b+=f'<path d="{arc(0,math.pi)}" fill="none" stroke="{c["accent2"]}" stroke-opacity=".65" stroke-width="1.4"/>'+satellite('front')+'</g>'
-    # Optical center of the left text column, independent of the moon.
+    # Optical grid: center the visible ink, not the padded signature viewport.
+    # Left column spans x=48..630; its center is independent of the moon.
     tx=339
-    b+=txt(tx,63,P['greeting'],24,'muted',450,'middle')
-    b+=signature(tx,124) or serif(tx,151,P['name'],84,'text',500,'middle',-3)
-    b+=txt(tx,196,P['headline'],27,'text',450,'middle',-.35,italic=True)
-    b+=line(tx-264,222,tx+264,222,'border',.85)
-    b+=txt(tx,258,P['education'],21,'muted',450,'middle')+txt(tx,290,P['research'],21,'muted',400,'middle')
+    b+=txt(tx,76,P['greeting'],23,'muted',450,'middle')
+    b+=signature(tx,148) or serif(tx,178,P['name'],84,'text',500,'middle',-3)
+    b+=txt(tx,227,P['headline'],26,'text',450,'middle',-.35,italic=True)
+    b+=line(tx-218,254,tx+218,254,'border',.72)
+    b+=txt(tx,289,P['education'],20,'muted',450,'middle')+txt(tx,320,P['research'],20,'muted',400,'middle')
     return svg(h,b,P['name']+' — '+P['headline'])
 
 def toolkit():

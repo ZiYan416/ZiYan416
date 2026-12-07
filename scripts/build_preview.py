@@ -41,7 +41,11 @@ rows=[
     row(picture('activity','Contribution Orbit')),
     row(*(wrap(adaptive('badge-'+i['slug'],i['name'],'23.5%'),i['url']) for i in p['socials']))
 ]
-readme='<div align="center">\n'+'\n'.join(rows)+'\n</div>\n'
+# A transparent responsive spacer avoids Markdown paragraph margins.
+gap_asset='<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="8" viewBox="0 0 1180 8" aria-hidden="true"></svg>\n'
+(r/'assets'/'row-gap.svg').write_text(gap_asset)
+gap_row='<div align="center"><img width="100%" src="./assets/row-gap.svg" alt=""></div>'
+readme='<div align="center">\n'+('\n'+gap_row+'\n').join(rows)+'\n</div>\n'
 (r/'README.md').write_text(readme)
 h=(r/'preview.html').read_text();badges=''.join(wrap(f'<img data-asset="badge-{i["slug"]}" src="assets/dark/badge-{i["slug"]}.svg" alt="{i["name"]}">',i['url']) for i in p['socials']);h=re.sub(r'<div class="badges">.*?</div>',f'<div class="badges">{badges}</div>',h,flags=re.S);(r/'preview.html').write_text(h)
 assets={m:{f.stem:'data:image/svg+xml;base64,'+base64.b64encode(f.read_bytes()).decode() for f in (r/'assets'/m).glob('*.svg')} for m in ['dark','light']};h=h.replace('const assets=null;','const assets='+json.dumps(assets,separators=(',',':'))+';');h=re.sub(r'src="assets/dark/([^"/]+)\.svg"',lambda m:'src="'+assets['dark'][m[1]]+'"',h);(r/'preview-standalone.html').write_text(h)
