@@ -12,17 +12,17 @@
   "paper": "https://proceedings.mlr.press/v300/song26b.html",
   "stack": [
     "Python",
-    "HarmonyOS",
-    "Linux",
     "Java",
     "PyTorch",
     "React",
-    "Next.js",
     "Vue",
+    "Next.js",
+    "Node.js",
     "Supabase",
     "Cloudflare",
-    "Node.js",
-    "Git"
+    "Git",
+    "Linux",
+    "HarmonyOS"
   ],
   "projects": [
     {

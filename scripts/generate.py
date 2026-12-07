@@ -30,6 +30,8 @@ ICONS=json.loads((ROOT/'config/icons.json').read_text())
 
 def logo(name,x,y,size=29):
     icon=ICONS[name]; x0,y0,x1,y1=icon['bounds']; scale=size/max(x1-x0,y1-y0)
+    if icon.get('y_down',False):
+        return f'<path d="{icon["path"]}" transform="translate({x+(size-(x1-x0)*scale)/2-x0*scale:.3f} {y+(size-(y1-y0)*scale)/2-y0*scale:.3f}) scale({scale:.6f})" fill="{c["accent"]}"/>'
     return f'<path d="{icon["path"]}" transform="translate({x+(size-(x1-x0)*scale)/2-x0*scale:.3f} {y+(size-(y1-y0)*scale)/2+y1*scale:.3f}) scale({scale:.6f} {-scale:.6f})" fill="{c["accent"]}"/>'
 
 def signature(cx,cy):
