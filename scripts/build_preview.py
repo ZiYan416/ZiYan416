@@ -28,11 +28,20 @@ def build_adaptive(name):
 for name in ['project-blog','project-dyno','stats-languages','stats-github']+['badge-'+i['slug'] for i in p['socials']]:
     build_adaptive(name)
 def wrap(s,u):return f'<a href="{escape(u,quote=True)}">{s}</a>' if u else s
-readme='<div align="center">\n\n'+picture('hero',p['name'])+'\n\n<br/>\n\n'+picture('toolkit','Tech stack')+'\n\n<br/>\n\n'
-readme+='\n'.join(wrap(adaptive(name,item['name'],'49%'),item['link']) for name,item in zip(['project-blog','project-dyno'],p['projects']))
-readme+='\n\n<br/>\n\n'+'\n'.join([wrap(adaptive('stats-languages','Most Used Languages','49%'),'https://github.com/'+p['username']+'?tab=repositories'),wrap(adaptive('stats-github',p['name']+"'s GitHub Stats",'49%'),'https://github.com/'+p['username'])])
-for name,label in [('streak','Contribution streak'),('activity','Contribution Orbit')]:readme+='\n\n<br/>\n\n'+picture(name,label)
-readme+='\n\n<br/>\n\n'+'\n'.join(wrap(adaptive('badge-'+i['slug'],i['name'],'23.5%'),i['url']) for i in p['socials'])+'\n\n</div>\n'
+# Keep all rows within a single raw HTML block. Blank Markdown paragraphs
+# and standalone <br/> tags introduce inconsistent margins on linked cards.
+def row(*items):
+    return '<div align="center">\n'+'\n'.join(items)+'\n</div>'
+rows=[
+    row(picture('hero',p['name'])),
+    row(picture('toolkit','Tech stack')),
+    row(*(wrap(adaptive(name,item['name'],'49%'),item['link']) for name,item in zip(['project-blog','project-dyno'],p['projects']))),
+    row(wrap(adaptive('stats-languages','Most Used Languages','49%'),'https://github.com/'+p['username']+'?tab=repositories'),wrap(adaptive('stats-github',p['name']+"'s GitHub Stats",'49%'),'https://github.com/'+p['username'])),
+    row(picture('streak','Contribution streak')),
+    row(picture('activity','Contribution Orbit')),
+    row(*(wrap(adaptive('badge-'+i['slug'],i['name'],'23.5%'),i['url']) for i in p['socials']))
+]
+readme='<div align="center">\n'+'\n'.join(rows)+'\n</div>\n'
 (r/'README.md').write_text(readme)
 h=(r/'preview.html').read_text();badges=''.join(wrap(f'<img data-asset="badge-{i["slug"]}" src="assets/dark/badge-{i["slug"]}.svg" alt="{i["name"]}">',i['url']) for i in p['socials']);h=re.sub(r'<div class="badges">.*?</div>',f'<div class="badges">{badges}</div>',h,flags=re.S);(r/'preview.html').write_text(h)
 assets={m:{f.stem:'data:image/svg+xml;base64,'+base64.b64encode(f.read_bytes()).decode() for f in (r/'assets'/m).glob('*.svg')} for m in ['dark','light']};h=h.replace('const assets=null;','const assets='+json.dumps(assets,separators=(',',':'))+';');h=re.sub(r'src="assets/dark/([^"/]+)\.svg"',lambda m:'src="'+assets['dark'][m[1]]+'"',h);(r/'preview-standalone.html').write_text(h)
