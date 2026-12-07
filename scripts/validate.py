@@ -40,7 +40,7 @@ for mode in ('dark','light'):
         assert tree.get('width')=='578'
     tree=ET.parse(root/'assets'/mode/'hero.svg').getroot()
     assert any(e.text=='AI-Native Product Builder' and e.get('font-style')=='italic' and e.get('text-anchor')=='middle' for e in tree.findall('.//s:text',ns))
-    assert any(e.text=='Hello👋, here is' for e in tree.findall('.//s:text',ns))
+    assert any(e.text=='👋 Hello, here is' for e in tree.findall('.//s:text',ns))
     tree=ET.parse(root/'assets'/mode/'toolkit.svg').getroot()
     assert any(e.text=='Tech Stack' and float(e.get('x'))==590 and e.get('text-anchor')=='middle' for e in tree.findall('.//s:text',ns))
 print('Equal card grid, greeting, centered title and italic headline validated')
@@ -57,9 +57,16 @@ sample=dict(commits=0,pull_requests=0,issues=0,reviews=0,stars=0,followers=0)
 assert calculate_rank(sample)=={'level':'C','percentile':100}
 sample['commits']=1000
 assert abs(calculate_rank(sample)['percentile']-91.6666666667)<1e-6
-if (root/'config/signature.json').exists():
+if (root/'config/signature.svg').exists():
+    original=ET.parse(root/'config/signature.svg').getroot()
+    original_style=original.find('s:style',ns).text
     for mode in ('dark','light'):
         hero=ET.parse(root/'assets'/mode/'hero.svg').getroot()
-        assert hero.find('.//s:g[@id="personal-signature"]',ns) is not None
-        assert len(hero.findall('.//s:mask',ns))>=7
-print('Signature outline masks and rank formula validated')
+        signature=hero.find('.//s:svg[@id="personal-signature"]',ns)
+        assert signature is not None and signature.get('width')=='365' and signature.get('data-mode')==mode
+        assert len(signature.findall('.//s:mask',ns))==len(original.findall('.//s:mask',ns))
+        style=signature.find('s:style',ns).text
+        import re
+        assert re.findall(r'@keyframes\s+([\w-]+)',style)==re.findall(r'@keyframes\s+([\w-]+)',original_style)
+        assert '30s linear 1.75s infinite' in style and 'prefers-reduced-motion' in style
+print('Original signature loop, dimensions, masks and rank formula validated')

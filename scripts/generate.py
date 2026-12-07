@@ -35,30 +35,23 @@ def logo(name,x,y,size=29):
     return f'<path d="{icon["path"]}" transform="translate({x+(size-(x1-x0)*scale)/2-x0*scale:.3f} {y+(size-(y1-y0)*scale)/2+y1*scale:.3f}) scale({scale:.6f} {-scale:.6f})" fill="{c["accent"]}"/>'
 
 def signature(cx,cy):
-    # Original Remotion centerlines reveal the original filled calligraphic outlines.
-    path=ROOT/'config/signature.json'
-    if not path.exists(): return ''
-    spec=json.loads(path.read_text()); strokes=spec.get('strokes',[])
-    if not strokes: return ''
-    vb=spec.get('banner_viewBox',spec['viewBox'])
-    x,y,w,h=map(float,vb.split() if isinstance(vb,str) else vb)
-    if not all(math.isfinite(v) for v in (x,y,w,h)) or w<=0 or h<=0: raise ValueError('Invalid signature viewBox')
-    scale=min(535/w,110/h); dx=cx-(x+w/2)*scale;dy=cy-(y+h/2)*scale
-    ink=c['text']
-    out='<style>@media(prefers-reduced-motion:reduce){.signature-stroke{stroke-dashoffset:0!important}}</style>'
-    out+=f'<g id="personal-signature" transform="translate({dx:.4f} {dy:.4f}) scale({scale:.6f})" aria-label="{escape(P["name"],quote=True)}">'
-    for i,st in enumerate(strokes):
-        d=escape(st['d'],quote=True); width=float(st.get('stroke_width',3)); start=float(st.get('start_ms',i*200)); dur=float(st.get('duration_ms',800))
-        if not all(math.isfinite(v) for v in (width,start,dur)) or width<=0 or start<0 or dur<=0: raise ValueError('Invalid signature stroke')
-        anim=f'<animate attributeName="stroke-dashoffset" from="1" to="0" begin="{start}ms" dur="{dur}ms" fill="freeze"/>'
-        line=f'<path class="signature-stroke" d="{d}" fill="none" stroke="{{ink}}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">{anim}</path>'
-        if st.get('outline_d'):
-            mid=f'sj-mask-{i}'; outline=escape(st['outline_d'],quote=True)
-            out+=f'<defs><mask id="{mid}" maskUnits="userSpaceOnUse" x="{x-40}" y="{y-40}" width="{w+80}" height="{h+80}">'+line.replace('{ink}','white')+'</mask></defs>'
-            out+=f'<path d="{outline}" fill="{ink}" mask="url(#{mid})"/>'
-        else:
-            out+=line.replace('{ink}',ink)
-    return out+'</g>'
+    # Embed the user's complete standalone Remotion SVG, preserving original
+    # masks, CSS keyframes, 1.75s write-on and 30s master loop.
+    source=ROOT/'config/signature.svg'
+    if not source.exists(): return ''
+    raw=source.read_text(encoding='utf-8')
+    import re
+    width=365; height=width*348/992
+    mode='dark' if c is T['dark'] else 'light'
+    # Keep the complete original viewBox, including space for loop effects.
+    opening=f'<svg id="personal-signature" data-mode="{mode}" x="{cx-width/2:.3f}" y="{cy-height/2:.3f}" width="{width}" height="{height:.3f}" viewBox="-56 -52 992 348" fill="none" role="img" aria-label="Suzi Jay animated signature">'
+    raw=re.sub(r'<svg\b[^>]*>',lambda _:opening,raw,count=1)
+    # Scope CSS variables to the nested SVG and use the generated theme rather
+    # than the browser preference, which may differ from GitHub's chosen theme.
+    raw=raw.replace(':root','#personal-signature')
+    raw,n=re.subn(r'@media\s*\(prefers-color-scheme:\s*light\)\s*\{\s*#personal-signature\s*\{(.*?)\}\s*\}',lambda m:'#personal-signature[data-mode="light"] {'+m[1]+'}',raw,count=1,flags=re.S)
+    if n!=1: raise ValueError('Unexpected signature theme CSS')
+    return raw
 
 def hero():
     h=354; cx,cy,r=929,174,126; rng=random.Random(416)
