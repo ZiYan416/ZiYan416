@@ -54,7 +54,7 @@ def signature(cx,cy):
     return raw
 
 def hero():
-    h=386; cx,cy,r=929,193,126; rng=random.Random(416)
+    h=354; cx,cy,r=929,177,126; rng=random.Random(416)
     mode='dark' if c is T['dark'] else 'light'
     b=panel(h)+f'''<defs>
     <radialGradient id="halo"><stop stop-color="{c['shine']}" stop-opacity=".15"/><stop offset="1" stop-color="{c['shine']}" stop-opacity="0"/></radialGradient>
@@ -94,11 +94,11 @@ def hero():
     # Optical grid: center the visible ink, not the padded signature viewport.
     # Left column spans x=48..630; its center is independent of the moon.
     tx=339
-    b+=txt(tx,76,P['greeting'],23,'muted',450,'middle')
-    b+=signature(tx,148) or serif(tx,178,P['name'],84,'text',500,'middle',-3)
-    b+=txt(tx,227,P['headline'],26,'text',450,'middle',-.35,italic=True)
-    b+=line(tx-218,254,tx+218,254,'border',.72)
-    b+=txt(tx,289,P['education'],20,'muted',450,'middle')+txt(tx,320,P['research'],20,'muted',400,'middle')
+    b+=txt(tx,67,P['greeting'],23,'muted',450,'middle')
+    b+=signature(tx,131) or serif(tx,161,P['name'],84,'text',500,'middle',-3)
+    b+=txt(tx,209,P['headline'],26,'text',450,'middle',-.35,italic=True)
+    b+=line(tx-218,235,tx+218,235,'border',.72)
+    b+=txt(tx,268,P['education'],20,'muted',450,'middle')+txt(tx,296,P['research'],20,'muted',400,'middle')
     return svg(h,b,P['name']+' — '+P['headline'])
 
 def toolkit():

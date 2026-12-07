@@ -74,14 +74,14 @@ print('Original signature loop, dimensions, masks and rank formula validated')
 # Optical grid and consistent vertical spacing.
 for mode in ('dark','light'):
     hero=ET.parse(root/'assets'/mode/'hero.svg').getroot()
-    assert hero.get('height')=='386'
+    assert hero.get('height')=='354'
     copy={e.text:e for e in hero.findall('s:text',ns)}
-    for label,y in [(p['greeting'],76),(p['headline'],227),(p['education'],289),(p['research'],320)]:
+    for label,y in [(p['greeting'],67),(p['headline'],209),(p['education'],268),(p['research'],296)]:
         e=copy[label];assert float(e.get('x'))==339 and float(e.get('y'))==y and e.get('text-anchor')=='middle'
     sign=hero.find('.//s:svg[@id="personal-signature"]',ns)
     if sign is not None:
         assert abs(float(sign.get('x'))+float(sign.get('width'))/2-339)<.001
-        assert abs(float(sign.get('y'))+float(sign.get('height'))/2-148)<.001
+        assert abs(float(sign.get('y'))+float(sign.get('height'))/2-131)<.001
 assert (root/'README.md').read_text().count('row-gap.svg')==6
 assert '<br/>' not in (root/'README.md').read_text()
 print('Banner optical grid and six responsive row gaps validated')
