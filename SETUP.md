@@ -42,3 +42,8 @@ For a Remotion composition at `fps`, convert frame positions to milliseconds usi
 ## V9
 
 HarmonyOS and Linux replace TypeScript and JavaScript in Tech Stack. Both use Simple Icons vector outlines. The local preview theme toggle overlays the banner; the published README contains no theme button.
+
+
+### Statistics and signature
+
+Commit count uses the original GitHub Readme Stats REST author search when available, falling back to GraphQL visible commit contributions. The rank ring uses the upstream GitHub Readme Stats heuristic (not an official GitHub rank); see THIRD_PARTY_LICENSES.md. The original Remotion signature centerlines and filled outlines are rendered in theme ink, with the 1.75-second write-on timing and a static final state. The 30-second decorative loop is not imported. Linked cards use adaptive SVGs in assets/auto/ to avoid inconsistent picture fallback.

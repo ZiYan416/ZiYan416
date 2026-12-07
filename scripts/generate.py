@@ -35,20 +35,29 @@ def logo(name,x,y,size=29):
     return f'<path d="{icon["path"]}" transform="translate({x+(size-(x1-x0)*scale)/2-x0*scale:.3f} {y+(size-(y1-y0)*scale)/2+y1*scale:.3f}) scale({scale:.6f} {-scale:.6f})" fill="{c["accent"]}"/>'
 
 def signature(cx,cy):
-    # Optional user-owned Remotion paths; no substitute handwriting is generated.
+    # Original Remotion centerlines reveal the original filled calligraphic outlines.
     path=ROOT/'config/signature.json'
     if not path.exists(): return ''
     spec=json.loads(path.read_text()); strokes=spec.get('strokes',[])
     if not strokes: return ''
-    x,y,w,h=map(float,spec['viewBox'])
+    vb=spec.get('banner_viewBox',spec['viewBox'])
+    x,y,w,h=map(float,vb.split() if isinstance(vb,str) else vb)
     if not all(math.isfinite(v) for v in (x,y,w,h)) or w<=0 or h<=0: raise ValueError('Invalid signature viewBox')
-    scale=min(535/w,95/h); dx=cx-(x+w/2)*scale;dy=cy-(y+h/2)*scale
+    scale=min(535/w,110/h); dx=cx-(x+w/2)*scale;dy=cy-(y+h/2)*scale
+    ink=c['text']
     out='<style>@media(prefers-reduced-motion:reduce){.signature-stroke{stroke-dashoffset:0!important}}</style>'
     out+=f'<g id="personal-signature" transform="translate({dx:.4f} {dy:.4f}) scale({scale:.6f})" aria-label="{escape(P["name"],quote=True)}">'
     for i,st in enumerate(strokes):
         d=escape(st['d'],quote=True); width=float(st.get('stroke_width',3)); start=float(st.get('start_ms',i*200)); dur=float(st.get('duration_ms',800))
         if not all(math.isfinite(v) for v in (width,start,dur)) or width<=0 or start<0 or dur<=0: raise ValueError('Invalid signature stroke')
-        out+=f'<path class="signature-stroke" d="{d}" fill="none" stroke="{c["text"]}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="{start}ms" dur="{dur}ms" fill="freeze"/></path>'
+        anim=f'<animate attributeName="stroke-dashoffset" from="1" to="0" begin="{start}ms" dur="{dur}ms" fill="freeze"/>'
+        line=f'<path class="signature-stroke" d="{d}" fill="none" stroke="{{ink}}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1">{anim}</path>'
+        if st.get('outline_d'):
+            mid=f'sj-mask-{i}'; outline=escape(st['outline_d'],quote=True)
+            out+=f'<defs><mask id="{mid}" maskUnits="userSpaceOnUse" x="{x-40}" y="{y-40}" width="{w+80}" height="{h+80}">'+line.replace('{ink}','white')+'</mask></defs>'
+            out+=f'<path d="{outline}" fill="{ink}" mask="url(#{mid})"/>'
+        else:
+            out+=line.replace('{ink}',ink)
     return out+'</g>'
 
 def hero():
@@ -92,7 +101,7 @@ def hero():
     # Optical center of the left text column, independent of the moon.
     tx=339
     b+=txt(tx,63,P['greeting'],24,'muted',450,'middle')
-    b+=signature(tx,116) or serif(tx,151,P['name'],84,'text',500,'middle',-3)
+    b+=signature(tx,124) or serif(tx,151,P['name'],84,'text',500,'middle',-3)
     b+=txt(tx,196,P['headline'],27,'text',450,'middle',-.35,italic=True)
     b+=line(tx-264,222,tx+264,222,'border',.85)
     b+=txt(tx,258,P['education'],21,'muted',450,'middle')+txt(tx,290,P['research'],21,'muted',400,'middle')
@@ -205,6 +214,11 @@ def stats(data):
         yy=83+i*33;right+=icon(key,29,yy-19,23,'accent2')+txt(64,yy,label,19,'text',550)+txt(370,yy,val(v),21,'text',650,'end')
     cx=473;cy=144
     right+=f'<circle cx="{cx}" cy="{cy}" r="56" fill="none" stroke="{c["border"]}" stroke-width="6"/><circle cx="{cx}" cy="{cy}" r="43" fill="{c["bg"]}" stroke="{c["border"]}"/>' + icon('github',cx-36,cy-36,72,'accent')
+    from rank import calculate_rank
+    rank=calculate_rank(data)
+    if rank is not None:
+        progress=100-rank['percentile']; length=2*math.pi*56; dash=length*progress/100
+        right+=f'<g aria-label="GitHub Readme Stats estimated rank {rank["level"]}, percentile {rank["percentile"]:.2f}"><title>Estimated rank {rank["level"]} (GitHub Readme Stats formula)</title><circle cx="{cx}" cy="{cy}" r="56" fill="none" stroke="{c["accent"]}" stroke-width="6" stroke-linecap="round" stroke-dasharray="{dash:.4f} {length:.4f}" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 {length:.4f}" to="{dash:.4f} {length:.4f}" dur="1s" fill="freeze"/></circle></g>'
     return svg(h,left,'Most Used Languages',w),svg(h,right,f"{P['name']}'s GitHub Stats",w)
 
 def streak(data):

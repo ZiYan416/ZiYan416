@@ -50,3 +50,16 @@ assert not set(("TypeScript", "JavaScript")).intersection(p["stack"])
 assert "<button" not in (root/"README.md").read_text()
 assert "header{position:absolute" in (root/"preview.html").read_text()
 print("V9 technology icons and preview-only overlay validated")
+
+from rank import calculate_rank
+assert calculate_rank({}) is None
+sample=dict(commits=0,pull_requests=0,issues=0,reviews=0,stars=0,followers=0)
+assert calculate_rank(sample)=={'level':'C','percentile':100}
+sample['commits']=1000
+assert abs(calculate_rank(sample)['percentile']-91.6666666667)<1e-6
+if (root/'config/signature.json').exists():
+    for mode in ('dark','light'):
+        hero=ET.parse(root/'assets'/mode/'hero.svg').getroot()
+        assert hero.find('.//s:g[@id="personal-signature"]',ns) is not None
+        assert len(hero.findall('.//s:mask',ns))>=7
+print('Signature outline masks and rank formula validated')

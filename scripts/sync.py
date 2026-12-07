@@ -27,7 +27,7 @@ def main():
         if len(batch)<100:break
     langs=collections.Counter()
     for r in repos:langs.update(api('/repos/'+r['full_name']+'/languages'))
-    meta=query('query($login:String!){user(login:$login){createdAt pullRequests{totalCount} issues{totalCount}}}',login=login)
+    meta=query('query($login:String!){user(login:$login){createdAt pullRequests{totalCount} issues{totalCount} followers{totalCount} repositoriesContributedTo(first:1,contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount} contributionsCollection{totalPullRequestReviewContributions}}}',login=login)
     now=datetime.datetime.now(datetime.timezone.utc);today=now.date();created=datetime.date.fromisoformat(meta['createdAt'][:10]);days={};commits=0
     q='''query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){totalCommitContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}'''
     start=created
@@ -41,7 +41,16 @@ def main():
         start=end+datetime.timedelta(days=1)
     rolling=query('''query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}} commitContributionsByRepository(maxRepositories:100){repository{id}} pullRequestContributionsByRepository(maxRepositories:100){repository{id}} issueContributionsByRepository(maxRepositories:100){repository{id}} pullRequestReviewContributionsByRepository(maxRepositories:100){repository{id}}}}}''',login=login)['contributionsCollection']
     repo_sets=[rolling[k] for k in ['commitContributionsByRepository','pullRequestContributionsByRepository','issueContributionsByRepository','pullRequestReviewContributionsByRepository']];contributed=len({x['repository']['id'] for group in repo_sets for x in group}) if all(len(group)<100 for group in repo_sets) else None
-    snap={'source':'GitHub REST + GraphQL (visible contributions)','captured':today.isoformat(),'public_repositories':len(repos),'stars':sum(r['stargazers_count'] for r in repos),'primary_languages':dict(collections.Counter(r['language'] for r in repos if r['language'])),'language_bytes':dict(langs),'calendar':rolling['contributionCalendar'],'commits':commits,'pull_requests':meta['pullRequests']['totalCount'],'issues':meta['issues']['totalCount'],'contributed_to':contributed,'streak_summary':summary(days,today)}
+    # Match the previous include_all_commits=true card's REST search where available.
+    commit_source='GraphQL visible commit contributions'
+    try:
+        result=api('/search/commits?q=author:'+login+'&per_page=1')
+        if result.get('incomplete_results'):raise RuntimeError('Incomplete commit search')
+        commits=int(result['total_count']);commit_source='REST commit search (author)'
+    except Exception as e:
+        print('Commit search unavailable; using visible contribution count: '+type(e).__name__,file=sys.stderr)
+    contributed=meta['repositoriesContributedTo']['totalCount']
+    snap={'commit_source':commit_source,'followers':meta['followers']['totalCount'],'reviews':meta['contributionsCollection']['totalPullRequestReviewContributions'],'source':'GitHub REST + GraphQL (visible contributions)','captured':today.isoformat(),'public_repositories':len(repos),'stars':sum(r['stargazers_count'] for r in repos),'primary_languages':dict(collections.Counter(r['language'] for r in repos if r['language'])),'language_bytes':dict(langs),'calendar':rolling['contributionCalendar'],'commits':commits,'pull_requests':meta['pullRequests']['totalCount'],'issues':meta['issues']['totalCount'],'contributed_to':contributed,'streak_summary':summary(days,today)}
     target=ROOT/'data/snapshot.json';tmp=target.with_suffix('.tmp');tmp.write_text(json.dumps(snap,indent=2)+'\n');tmp.replace(target)
 if __name__=='__main__':
     try:main()
