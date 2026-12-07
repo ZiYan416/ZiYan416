@@ -35,7 +35,6 @@ def row(*items):
 rows=[
     row(picture('hero',p['name'])),
     row(picture('toolkit','Tech stack')),
-    row(*(wrap(adaptive(name,item['name'],'49%'),item['link']) for name,item in zip(['project-blog','project-dyno'],p['projects']))),
     row(wrap(adaptive('stats-languages','Most Used Languages','49%'),'https://github.com/'+p['username']+'?tab=repositories'),wrap(adaptive('stats-github',p['name']+"'s GitHub Stats",'49%'),'https://github.com/'+p['username'])),
     row(picture('streak','Contribution streak')),
     row(picture('activity','Contribution Orbit')),

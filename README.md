@@ -14,10 +14,6 @@
 </picture>
 </div>
 <div align="center">
-<a href="https://github.com/ZiYan416/Blog"><img width="49%" src="./assets/auto/project-blog.svg" alt="Jay&#x27;s Blog"></a>
-<a href="https://github.com/ZiYan416/Dyno-Net"><img width="49%" src="./assets/auto/project-dyno.svg" alt="Dyno-Net"></a>
-</div>
-<div align="center">
 <a href="https://github.com/ZiYan416?tab=repositories"><img width="49%" src="./assets/auto/stats-languages.svg" alt="Most Used Languages"></a>
 <a href="https://github.com/ZiYan416"><img width="49%" src="./assets/auto/stats-github.svg" alt="Suzi Jay&#x27;s GitHub Stats"></a>
 </div>

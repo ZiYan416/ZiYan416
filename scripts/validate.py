@@ -85,6 +85,10 @@ for mode in ('dark','light'):
 readme=(root/'README.md').read_text()
 assert 'row-gap.svg' not in readme
 assert '\n\n' not in readme
-assert readme.count('<div align="center">')==8
+assert readme.count('<div align="center">')==7
 assert '<br/>' not in (root/'README.md').read_text()
-print('Banner optical grid and compact seven-row README validated')
+print('Banner optical grid and compact six-row README validated')
+
+assert 'project-blog.svg' not in readme and 'project-dyno.svg' not in readme
+assert 'data-asset="project-blog"' not in (root/'preview.html').read_text()
+assert 'data-asset="project-dyno"' not in (root/'preview.html').read_text()
