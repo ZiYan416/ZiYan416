@@ -14,9 +14,24 @@ def noise(rng, w, h, scales, weights):
     return out
 
 
-def png_uri(pixels):
-    buf=BytesIO(); Image.fromarray(pixels).save(buf,format='PNG',optimize=True)
-    return 'data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode('ascii')
+def texture_uri(pixels):
+    """Prefer smaller lossless WebP only after an exact RGBA round-trip.
+    PNG remains the fallback for missing codecs or non-identical pixels.
+    """
+    im=Image.fromarray(pixels)
+    buf=BytesIO(); im.save(buf,format='PNG',optimize=True)
+    best=buf.getvalue(); mime='png'
+    try:
+        candidate=BytesIO()
+        im.save(candidate,format='WEBP',lossless=True,quality=75,method=4,exact=True)
+        encoded=candidate.getvalue()
+        if len(encoded)<len(best):
+            with Image.open(BytesIO(encoded)) as decoded:
+                if np.array_equal(np.asarray(decoded.convert('RGBA')),pixels):
+                    best=encoded; mime='webp'
+    except (OSError,ValueError,KeyError):
+        pass
+    return f'data:image/{mime};base64,'+base64.b64encode(best).decode('ascii')
 
 
 @lru_cache(maxsize=2)
@@ -56,7 +71,7 @@ def moon_texture(mode):
     lum=np.clip(lum*1.15,0,1)**.87
     alpha=np.clip((1-np.sqrt(rr))*n/2+.5,0,1)
     rgb=np.stack([lum*.985,lum*.989,np.minimum(1,lum*1.015)],axis=-1)
-    return png_uri(np.dstack([rgb,alpha]).__mul__(255).astype(np.uint8))
+    return texture_uri(np.dstack([rgb,alpha]).__mul__(255).astype(np.uint8))
 
 
 @lru_cache(maxsize=8)
@@ -76,4 +91,4 @@ def nebula_texture(mode,w,h,variant='hero'):
     # Keep the text half quieter, but do not create a hard boundary.
     if variant=='hero':alpha*=.50+.50*np.clip((x-.16)*1.6,0,1)
     rgb=np.empty((h,w,3),np.float32);rgb[:]=([.73,.75,.82] if mode=='dark' else [.37,.41,.51])
-    return png_uri((np.dstack([rgb,alpha])*255).astype(np.uint8))
+    return texture_uri((np.dstack([rgb,alpha])*255).astype(np.uint8))

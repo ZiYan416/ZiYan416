@@ -25,7 +25,30 @@ assert not list(root.glob('assets/*/badge-douyin.svg'))
 for mode in ('dark','light'):
     hero=ET.parse(root/'assets'/mode/'hero.svg').getroot()
     images=hero.findall('.//s:image',ns)
-    assert len(images)==2 and all(im.get('href','').startswith('data:image/png;base64,') for im in images)
+    assert len(images)==2
+    import base64, io
+    from PIL import Image
+    for im in images:
+        uri=im.get('href','')
+        assert uri.startswith(('data:image/png;base64,','data:image/webp;base64,'))
+        with Image.open(io.BytesIO(base64.b64decode(uri.split(',',1)[1]))) as decoded:
+            decoded.load()
+            assert decoded.mode=='RGBA'
+    activity=ET.parse(root/'assets'/mode/'activity.svg').getroot()
+    layers=[e for e in activity.findall('.//s:g',ns) if e.get('id','').startswith('star-layer-')]
+    assert 1<=len(layers)<=10
+    assert sum(len(e.findall('s:circle',ns)) for e in layers)==200
+    assert not activity.findall('.//s:animate[@attributeName="cy"]',ns)
+    for layer in layers:
+        motion=layer.find('s:animateTransform',ns)
+        assert motion is not None and motion.get('to')=='0 268'
+        stars=layer.findall('s:circle',ns)
+        for first,second in zip(stars[::2],stars[1::2]):
+            assert first.get('cx')==second.get('cx') and first.get('r')==second.get('r')
+            assert first.get('opacity')==second.get('opacity')
+            assert abs(float(first.get('cy'))-float(second.get('cy'))-268)<.02
+    assert activity.find('.//s:animateMotion',ns) is not None
+    assert activity.find('.//s:animate[@attributeName="r"]',ns) is not None
 print('Social configuration and embedded lunar/nebula textures validated')
 
 for mode in ('dark','light'):

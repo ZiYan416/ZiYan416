@@ -47,3 +47,7 @@ HarmonyOS and Linux replace TypeScript and JavaScript in Tech Stack. Both use Si
 ### Statistics and signature
 
 Commit count uses the original GitHub Readme Stats REST author search when available, falling back to GraphQL visible commit contributions. The rank ring uses the upstream GitHub Readme Stats heuristic (not an official GitHub rank); see THIRD_PARTY_LICENSES.md. The original Remotion signature SVG is embedded in the banner with its original viewBox, filled outlines, 1.75-second write-on and complete 30-second loop. Theme variables are scoped to the embedded SVG. The JSON export remains available for future editing. Linked cards use adaptive SVGs in assets/auto/ to avoid inconsistent picture fallback.
+
+### Rendering performance
+
+The hero and contribution nebula textures use lossless WebP when its decoded RGBA pixels exactly match the generated PNG source and the encoded payload is smaller; otherwise the encoder keeps PNG. The contribution starfield preserves the 100 original particles and their initial positions, radii and opacity, but quantizes drift periods to 5–14 seconds and shares translations across up to ten seamless tiled groups. No layout, palette, signature loop, satellite path, or statistic is changed. Tech Stack and Streak remain static; the rank ring retains its one-shot animation. Browser performance depends on device and renderer; grouping is not a guarantee of GPU compositing.

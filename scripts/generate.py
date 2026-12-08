@@ -233,10 +233,20 @@ def streak(data):
 def activity(data):
     h=260;mode='dark' if c is T['dark'] else 'light';b=panel(h)+f'<defs><clipPath id="starfield-clip"><rect x="1" y="1" width="1178" height="258" rx="20"/></clipPath></defs><g clip-path="url(#starfield-clip)"><image href="{nebula_texture(mode,900,200,"activity")}" width="1180" height="260" preserveAspectRatio="none"/>'
     rng=random.Random(126416)
-    # Original deterministic, vertically drifting stars inspired by Galaga preview.
+    # Preserve the original 100 stars, positions, radii and opacity.
+    # Quantize the 5–14s periods into ten shared motion layers; a second
+    # copy one tile above makes each translation wrap seamlessly.
+    span=h+8
+    layers={}
     for i in range(100):
-        x=rng.uniform(4,W-4);r=rng.uniform(.5,1.65);speed=rng.uniform(5,14);phase=rng.random();y=-4+phase*(h+8);opacity=rng.uniform(.12,.52)
-        b+=f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="{c["accent2"]}" opacity="{opacity:.2f}"><animate attributeName="cy" from="-4" to="{h+4}" begin="{-phase*speed:.3f}s" dur="{speed:.3f}s" repeatCount="indefinite"/></circle>'
+        x=rng.uniform(4,W-4);r=rng.uniform(.5,1.65);speed=round(rng.uniform(5,14));phase=rng.random();y=-4+phase*span;opacity=rng.uniform(.12,.52)
+        layers.setdefault(speed,[]).append((x,y,r,opacity))
+    for speed,stars in sorted(layers.items()):
+        b+=f'<g id="star-layer-{speed}"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 {span}" dur="{speed}s" repeatCount="indefinite"/>'
+        for x,y,r,opacity in stars:
+            for yy in (y,y-span):
+                b+=f'<circle cx="{x:.2f}" cy="{yy:.2f}" r="{r:.2f}" fill="{c["accent2"]}" opacity="{opacity:.2f}"/>'
+        b+='</g>'
     b+='</g>'+serif(590,40,'Contribution Orbit',30,'text',500,'middle')
     cal=data.get('calendar');weeks=cal['weeks'][-53:] if cal else [];x0=107;y0=88;dx=19.35;dy=18;sz=14
     counts=[d['contributionCount'] for w in weeks for d in w['contributionDays']];maximum=max(counts+[1]);cells={}
