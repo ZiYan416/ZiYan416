@@ -3,7 +3,7 @@
   "followers": 6,
   "reviews": 1,
   "source": "GitHub REST + GraphQL (visible contributions)",
-  "captured": "2026-12-19",
+  "captured": "2026-12-20",
   "public_repositories": 7,
   "stars": 0,
   "primary_languages": {
@@ -29,38 +29,6 @@
   "calendar": {
     "totalContributions": 818,
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "date": "2025-12-14",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-15",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-16",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-17",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-18",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-19",
-            "contributionCount": 0
-          },
-          {
-            "date": "2025-12-20",
-            "contributionCount": 0
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -1724,6 +1692,14 @@
             "contributionCount": 0
           }
         ]
+      },
+      {
+        "contributionDays": [
+          {
+            "date": "2026-12-20",
+            "contributionCount": 0
+          }
+        ]
       }
     ]
   },
@@ -1733,10 +1709,10 @@
   "contributed_to": 6,
   "streak_summary": {
     "total": 863,
-    "current": 5,
+    "current": 0,
     "longest": 12,
     "total_dates": "Sep 5, 2022 \u2013 Present",
-    "current_dates": "Dec 14 \u2013 Dec 18",
+    "current_dates": "Dec 20",
     "longest_dates": "Nov 15 \u2013 Nov 26"
   }
 }
