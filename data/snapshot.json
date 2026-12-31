@@ -1,9 +1,9 @@
 {
   "commit_source": "REST commit search (author)",
-  "followers": 10,
+  "followers": 9,
   "reviews": 1,
   "source": "GitHub REST + GraphQL (visible contributions)",
-  "captured": "2026-12-30",
+  "captured": "2026-12-31",
   "public_repositories": 6,
   "stars": 0,
   "primary_languages": {
@@ -11,10 +11,11 @@
     "Python": 2
   },
   "language_bytes": {
-    "TypeScript": 1057348,
-    "PLpgSQL": 105714,
-    "CSS": 22316,
-    "JavaScript": 22505,
+    "TypeScript": 1372768,
+    "PLpgSQL": 182152,
+    "JavaScript": 136808,
+    "CSS": 107048,
+    "Astro": 69539,
     "Python": 2215889,
     "Jupyter Notebook": 77700,
     "Rust": 59214,
@@ -26,7 +27,7 @@
     "Java": 3145
   },
   "calendar": {
-    "totalContributions": 884,
+    "totalContributions": 946,
     "weeks": [
       {
         "contributionDays": [
@@ -1708,22 +1709,26 @@
           },
           {
             "date": "2026-12-30",
-            "contributionCount": 15
+            "contributionCount": 30
+          },
+          {
+            "date": "2026-12-31",
+            "contributionCount": 47
           }
         ]
       }
     ]
   },
-  "commits": 412,
-  "pull_requests": 14,
+  "commits": 446,
+  "pull_requests": 35,
   "issues": 5,
   "contributed_to": 5,
   "streak_summary": {
-    "total": 929,
-    "current": 10,
+    "total": 991,
+    "current": 11,
     "longest": 12,
     "total_dates": "Sep 5, 2022 \u2013 Present",
-    "current_dates": "Dec 21 \u2013 Dec 30",
+    "current_dates": "Dec 21 \u2013 Dec 31",
     "longest_dates": "Nov 15 \u2013 Nov 26"
   }
 }
