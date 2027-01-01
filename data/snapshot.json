@@ -3,7 +3,7 @@
   "followers": 9,
   "reviews": 1,
   "source": "GitHub REST + GraphQL (visible contributions)",
-  "captured": "2026-12-31",
+  "captured": "2027-01-01",
   "public_repositories": 6,
   "stars": 0,
   "primary_languages": {
@@ -11,11 +11,11 @@
     "Python": 2
   },
   "language_bytes": {
-    "TypeScript": 1372768,
+    "TypeScript": 1391261,
     "PLpgSQL": 182152,
-    "JavaScript": 136808,
-    "CSS": 107048,
-    "Astro": 69539,
+    "JavaScript": 143141,
+    "CSS": 108076,
+    "Astro": 70971,
     "Python": 2215889,
     "Jupyter Notebook": 77700,
     "Rust": 59214,
@@ -27,7 +27,7 @@
     "Java": 3145
   },
   "calendar": {
-    "totalContributions": 946,
+    "totalContributions": 951,
     "weeks": [
       {
         "contributionDays": [
@@ -1713,18 +1713,22 @@
           },
           {
             "date": "2026-12-31",
-            "contributionCount": 47
+            "contributionCount": 52
+          },
+          {
+            "date": "2027-01-01",
+            "contributionCount": 0
           }
         ]
       }
     ]
   },
   "commits": 446,
-  "pull_requests": 35,
+  "pull_requests": 36,
   "issues": 5,
   "contributed_to": 5,
   "streak_summary": {
-    "total": 991,
+    "total": 996,
     "current": 11,
     "longest": 12,
     "total_dates": "Sep 5, 2022 \u2013 Present",
